@@ -1,0 +1,12 @@
+package com.assetmanagement.model;
+
+public enum AssetCategory {
+    ELECTRONIC_EQUIPMENT,
+    MECHANICAL_EQUIPMENT,
+    TEST_INSTRUMENT,
+    COMPUTER_HARDWARE,
+    NETWORK_EQUIPMENT,
+    MANUFACTURING_EQUIPMENT,
+    TOOLING,
+    OTHER
+}

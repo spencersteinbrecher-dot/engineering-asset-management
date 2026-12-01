@@ -1,0 +1,50 @@
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: asset-management-db
+
+    environment:
+      POSTGRES_DB: asset_management
+      POSTGRES_USER: asset_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-asset_dev_password}
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asset_user -d asset_management"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    restart: unless-stopped
+
+  application:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: asset-management-app
+
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/asset_management
+      DB_USERNAME: asset_user
+      DB_PASSWORD: ${DB_PASSWORD:-asset_dev_password}
+      SERVER_PORT: 8080
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

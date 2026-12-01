@@ -1,0 +1,29 @@
+# Maven build output
+target/
+
+# Java compiled files
+*.class
+
+# Application logs
+*.log
+logs/
+
+# IDE configuration
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Environment configuration
+.env
+.env.local
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
